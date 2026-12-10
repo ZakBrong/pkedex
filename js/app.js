@@ -405,10 +405,32 @@
     renderTeam();
     toast("Time salvo!");
   });
+  // Código do time: "PKX|clã|id-id-id|nome" — dá para mandar no Discord/WhatsApp do clã.
+  const teamCode = () => ["PKX", team.clan || "", team.members.join("-"), (team.name || "").replace(/\|/g, "/")].join("|");
+  async function copyText(t) {
+    if (window.desktop) return window.desktop.copy(t);
+    try { await navigator.clipboard.writeText(t); }
+    catch { const ta = document.createElement("textarea"); ta.value = t; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  }
   $("#t-share").addEventListener("click", async () => {
-    const url = location.href.split("#")[0] + "#time=" + encodeURIComponent(team.clan || "") + ":" + team.members.join("-") + ":" + encodeURIComponent(team.name || "");
-    try { await navigator.clipboard.writeText(url); toast("Link do time copiado! Mande para o pessoal do clã."); }
-    catch { prompt("Copie o link do time:", url); }
+    if (!team.members.length) return toast("Time vazio.");
+    await copyText(teamCode());
+    toast("Código do time copiado! Cole no Discord/WhatsApp do clã.");
+  });
+  $("#t-import").addEventListener("click", () => {
+    const box = $("#t-importbox");
+    box.hidden = !box.hidden;
+    if (!box.hidden) $("#t-code").focus();
+  });
+  $("#t-code-ok").addEventListener("click", () => {
+    const m = $("#t-code").value.trim().match(/^PKX\|([^|]*)\|([\d-]*)\|?(.*)$/);
+    if (!m) return toast("Código inválido. Ele começa com PKX|");
+    team = { clan: clanById(m[1]) ? m[1] : "", members: m[2].split("-").filter(Boolean).map(Number).filter((id) => BY_ID.has(id)).slice(0, 6), name: m[3] || "" };
+    saveTeam();
+    $("#t-code").value = "";
+    $("#t-importbox").hidden = true;
+    renderTeam();
+    toast("Time importado!");
   });
   function renderSaved() {
     const s = store.get("saved", []);
@@ -419,19 +441,6 @@
         <span style="flex:1"></span><button data-load="${i}">Carregar</button><button class="ghost" data-del="${i}">Excluir</button></div>`;
     }).join("") : `<div class="hint">Nenhum time salvo ainda.</div>`;
   }
-  function loadFromHash() {
-    const m = location.hash.match(/^#time=([^:]*):([\d-]*):?(.*)$/);
-    if (!m) return false;
-    team = {
-      clan: decodeURIComponent(m[1]),
-      members: m[2].split("-").filter(Boolean).map(Number).filter((id) => BY_ID.has(id)).slice(0, 6),
-      name: decodeURIComponent(m[3] || ""),
-    };
-    saveTeam();
-    history.replaceState(null, "", location.pathname);
-    return true;
-  }
-
   // ---------- tabela de tipos ----------
   function renderChart() {
     let h = `<thead><tr><th></th>${TYPES.map((t) => `<th>${typeBadge(t)}</th>`).join("")}</tr></thead><tbody>`;
@@ -512,6 +521,5 @@
   renderChart();
   renderCalc();
   renderClans();
-  if (loadFromHash()) { showTab("team"); toast("Time carregado do link!"); }
-  else renderTeam();
+  renderTeam();
 })();

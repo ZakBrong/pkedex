@@ -2,11 +2,22 @@
 
 Pokédex completa (todas as 1025 espécies oficiais, Gerações 1–9, + Megas, formas regionais e outras formas — **nenhum fakemon**) com sprites, tabela de tipos e um montador de times por **clã**.
 
-## Como usar
+## Como usar (programa para PC)
 
-Abra `index.html` no navegador (duplo clique). Não precisa instalar nada nem de internet — os 1351 sprites estão na pasta `sprites/`. (Só o modo *Shiny* busca imagens online.)
+1. Baixe `PokeDex-Cla-Windows.zip` e extraia.
+2. Abra a pasta e dê duplo clique em **`PokeDex Cla.exe`**.
 
-Para hospedar e mandar o link pro clã: ative o GitHub Pages neste repositório (Settings → Pages → branch).
+Não precisa instalar nada nem de internet — os 1351 sprites estão dentro do programa. (Só o modo *Shiny* busca imagens online.)
+Times são compartilhados por **código** (botão *Copiar código* → cole no Discord/WhatsApp; o outro jogador usa *Importar código*).
+
+### Gerar o programa a partir do código
+
+```bash
+npm install
+npm start            # abre o programa
+npm run build:win    # gera dist/PokeDex Cla-win32-x64/PokeDex Cla.exe
+npm run build:linux  # versão Linux
+```
 
 ## Abas
 

@@ -1,0 +1,17 @@
+{
+  "name": "pokedex-cla",
+  "productName": "PokeDex Cla",
+  "version": "1.0.0",
+  "description": "Pokédex completa e montador de times por clã para PokeTibia",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-packager . \"PokeDex Cla\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --ignore=\"^/(tools|dist|README\\.md|\\.gitignore)\"",
+    "build:linux": "electron-packager . \"PokeDex Cla\" --platform=linux --arch=x64 --out=dist --overwrite --asar --ignore=\"^/(tools|dist|README\\.md|\\.gitignore)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1"
+  }
+}

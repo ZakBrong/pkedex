@@ -59,9 +59,14 @@
         <label>Nome do time: <input id="t-name" placeholder="Ex: Time de war Volcanic"></label>
         <div class="btns">
           <button id="t-save">Salvar</button>
-          <button id="t-share">Copiar link</button>
+          <button id="t-share">Copiar código</button>
+          <button id="t-import">Importar código</button>
           <button id="t-clear" class="ghost">Limpar</button>
         </div>
+      </div>
+      <div class="filters" id="t-importbox" hidden>
+        <input id="t-code" type="search" placeholder="Cole aqui o código do time (PKX|...)" autocomplete="off">
+        <button id="t-code-ok">Carregar time</button>
       </div>
       <div class="clan-bar" id="t-clanbar"></div>
       <div class="slots" id="t-slots"></div>
@@ -144,7 +149,7 @@
   </div>
   <div class="toast" id="toast" hidden></div>
 
-  <footer>Dados e sprites: <a href="https://github.com/PokeAPI" target="_blank" rel="noopener">PokeAPI</a> — apenas Pokémon oficiais (Gerações 1–9, 1025 espécies + formas). Pokémon © Nintendo/Game Freak/The Pokémon Company. Projeto de fã, sem fins lucrativos.</footer>
+  <footer>Dados e sprites: PokeAPI — apenas Pokémon oficiais (Gerações 1–9, 1025 espécies + formas). Pokémon © Nintendo/Game Freak/The Pokémon Company. Projeto de fã, sem fins lucrativos.</footer>
 
   <script src="data/pokemon.js"></script>
   <script src="js/types.js"></script>
