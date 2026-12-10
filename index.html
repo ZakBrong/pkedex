@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokéDex Clã — Montador de Times para PokeTibia</title>
+  <link rel="icon" href="sprites/25.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="sprites/25.png" alt=""> <span>PokéDex <b>Clã</b></span></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="dex" class="active">Pokédex</button>
+      <button data-tab="team">Montar Time</button>
+      <button data-tab="chart">Tabela de Tipos</button>
+      <button data-tab="clans">Clãs &amp; Config</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- POKÉDEX -->
+    <section id="tab-dex" class="tab active">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Buscar nome ou nº (ex: charizard, 25)…" autocomplete="off">
+        <select id="f-type"><option value="">Todos os tipos</option></select>
+        <select id="f-type2"><option value="">+ 2º tipo (qualquer)</option></select>
+        <select id="f-gen"><option value="">Todas as gerações</option></select>
+        <select id="f-clan"><option value="">Qualquer clã</option></select>
+        <select id="f-forms">
+          <option value="base">Só formas base</option>
+          <option value="all" selected>Base + regionais + megas</option>
+          <option value="everything">Tudo (inclui Gigantamax, Totem…)</option>
+          <option value="mega">Só Megas</option>
+          <option value="regional">Só regionais</option>
+        </select>
+        <select id="f-sort">
+          <option value="dex">Ordenar: nº Pokédex</option>
+          <option value="name">Ordenar: nome</option>
+          <option value="bst">Ordenar: total de status</option>
+          <option value="atk">Ordenar: Ataque</option>
+          <option value="spa">Ordenar: Atq. Especial</option>
+          <option value="def">Ordenar: Defesa</option>
+          <option value="spe">Ordenar: Velocidade</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="f-final"> Só evolução final</label>
+        <label class="chk"><input type="checkbox" id="f-shiny"> Shiny</label>
+      </div>
+      <div class="count" id="dex-count"></div>
+      <div class="grid" id="dex-grid"></div>
+    </section>
+
+    <!-- TIME -->
+    <section id="tab-team" class="tab">
+      <div class="team-head">
+        <label>Clã do time:
+          <select id="t-clan"></select>
+        </label>
+        <label>Nome do time: <input id="t-name" placeholder="Ex: Time de war Volcanic"></label>
+        <div class="btns">
+          <button id="t-save">Salvar</button>
+          <button id="t-share">Copiar link</button>
+          <button id="t-clear" class="ghost">Limpar</button>
+        </div>
+      </div>
+      <div class="clan-bar" id="t-clanbar"></div>
+      <div class="slots" id="t-slots"></div>
+
+      <div class="team-cols">
+        <div class="panel">
+          <h3>Adicionar Pokémon</h3>
+          <div class="filters small">
+            <input id="tp-q" type="search" placeholder="Buscar…" autocomplete="off">
+            <label class="chk"><input type="checkbox" id="tp-clan" checked> Só do clã</label>
+            <label class="chk"><input type="checkbox" id="tp-final" checked> Só evol. final</label>
+          </div>
+          <div class="picker" id="tp-list"></div>
+        </div>
+        <div class="panel">
+          <h3>Sugestões para cobrir as fraquezas</h3>
+          <p class="hint">Pokémon do clã que mais melhoram a defesa e a cobertura do time atual.</p>
+          <div class="picker" id="t-suggest"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Análise defensiva <small>(dano recebido por tipo de ataque)</small></h3>
+        <div class="scroll"><table class="analysis" id="t-def"></table></div>
+      </div>
+      <div class="panel">
+        <h3>Cobertura ofensiva <small>(melhor golpe STAB do time contra cada tipo)</small></h3>
+        <div id="t-off"></div>
+      </div>
+      <div class="panel">
+        <h3>Time contra cada clã <small>(guerra de clãs)</small></h3>
+        <div class="scroll"><table class="analysis" id="t-vsclan"></table></div>
+      </div>
+      <div class="panel">
+        <h3>Times salvos</h3>
+        <div id="t-saved"></div>
+      </div>
+    </section>
+
+    <!-- TABELA -->
+    <section id="tab-chart" class="tab">
+      <div class="panel">
+        <h3>Calculadora de tipo</h3>
+        <div class="filters">
+          <select id="c-t1"></select>
+          <select id="c-t2"><option value="">(sem 2º tipo)</option></select>
+        </div>
+        <div id="c-out"></div>
+      </div>
+      <div class="panel">
+        <h3>Tabela completa <small>(linha = ataque, coluna = defensor)</small></h3>
+        <div class="scroll"><table class="chart" id="chart"></table></div>
+      </div>
+    </section>
+
+    <!-- CLÃS -->
+    <section id="tab-clans" class="tab">
+      <div class="panel">
+        <h3>Regras do servidor</h3>
+        <label class="chk"><input type="checkbox" id="s-immune"> Meu servidor <b>não tem imunidade</b> (imune vira 0,5x — "pouco efetivo")</label>
+        <p class="hint">Nos jogos oficiais, ex.: Ground é imune a Electric (0x). Em muitos PokeTibia, nada é 100% imune. Marque se for o caso do seu servidor — toda a análise se ajusta.</p>
+      </div>
+      <div class="panel">
+        <h3>Clãs</h3>
+        <p class="hint">Padrão baseado no PokeXGames. Cada servidor tem seus clãs: edite os nomes e tipos à vontade (fica salvo no navegador).</p>
+        <div id="clan-list" class="clan-list"></div>
+        <div class="btns">
+          <button id="clan-add">+ Novo clã</button>
+          <button id="clan-reset" class="ghost">Restaurar padrão</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="close" id="modal-close" aria-label="Fechar">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <footer>Dados e sprites: <a href="https://github.com/PokeAPI" target="_blank" rel="noopener">PokeAPI</a> — apenas Pokémon oficiais (Gerações 1–9, 1025 espécies + formas). Pokémon © Nintendo/Game Freak/The Pokémon Company. Projeto de fã, sem fins lucrativos.</footer>
+
+  <script src="data/pokemon.js"></script>
+  <script src="js/types.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
